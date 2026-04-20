@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "GasHunter",
+    "slug": "gashunter",
+    "scheme": "gashunter",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1020"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.gashunter.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "GasHunter uses your location to find the cheapest gas prices near you.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "GasHunter uses your location in the background for optional price alerts near you.",
+        "NSLocationAlwaysUsageDescription": "GasHunter uses your location in the background for optional price alerts near you.",
+        "UIBackgroundModes": [
+          "location"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.gashunter.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B1020"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "GasHunter uses your location to surface nearby gas prices and optional background alerts.",
+          "locationWhenInUsePermission": "GasHunter uses your location to find nearby gas prices.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isIosBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#2ECC71"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
